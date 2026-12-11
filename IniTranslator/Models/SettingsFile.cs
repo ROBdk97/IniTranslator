@@ -21,7 +21,7 @@ namespace IniTranslator.Models
         public TranslationProvider TranslationProvider { get; set; } = TranslationProvider.None;
         public string GoogleApiKey { get; set; } = string.Empty;
         public string DeepLApiKey { get; set; } = string.Empty;
-        public string Language { get; set; } = LanguageCode.English;
+        public string Language { get; set; } = "en";
         public ThemeMode Theme { get; set; } = ThemeMode.System;
         public string? StarCitizenPath { get; set; }
     }

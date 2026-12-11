@@ -61,13 +61,13 @@ namespace IniTranslator.Helpers
             if (string.IsNullOrWhiteSpace(apiKey))
                 return text;
             apiKey = CryptoHelper.Decrypt(apiKey);
-            var translator = new Translator(apiKey);
+            var translator = new DeepLClient(apiKey);
             targetLanguage = targetLanguage.Split('-').First();
             var options = new TextTranslateOptions
             {
                 Context = "Traslations for Star Citizen in a `key=value` format. The translation will focus only on the text after the `=` sign, preserving the original format and treating `\\n` characters as literal text, not line breaks. Names of people, groups, and organizations will remain unchanged. The translation will use a neutral tone suitable for a gaming audience."
             };
-            var translatedText = await translator.TranslateTextAsync(text, LanguageCode.English, targetLanguage, options);
+            var translatedText = await translator.TranslateTextAsync(text, "en", targetLanguage, options);
             return translatedText.Text;
         }
     }
